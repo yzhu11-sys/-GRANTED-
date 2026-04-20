@@ -134,7 +134,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 .stamp{display:inline-flex;flex-direction:column;align-items:center;padding:22px 20px;min-width:100px;min-height:70px;user-select:none;position:relative;background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:calc(100% - 32px) 2.56px,calc(100% - 32px) 2.2419px,calc(100% - 32px) 2.56px,calc(100% - 32px) 2.2419px,2.56px calc(100% - 32px),2.2485px calc(100% - 32px),2.56px calc(100% - 32px),2.2485px calc(100% - 32px);background-position:16px 0,16px 3.7064px,16px 100%,16px calc(100% - 3.7064px),0 16px,3.8212px 16px,100% 16px,calc(100% - 3.8212px) 16px;background-repeat:no-repeat;}
 .stamp-cat{font-size:8px;letter-spacing:2px;opacity:1;margin-bottom:6px;text-align:center;font-family:var(--mono);font-weight:700;}
 .stamp-rule{width:100%;height:1px;background:currentColor;opacity:0.3;margin:4px 0;}
-.stamp-main{font-size:11px;letter-spacing:1px;text-align:center;line-height:1.6;}
+.stamp-main{font-size:11px;letter-spacing:1px;text-align:center;line-height:1.6;font-family:var(--pixel);}
 .stamp-sub{font-size:6px;letter-spacing:2px;opacity:0.6;margin-top:4px;text-align:center;font-family:var(--mono);}
 /* Dark screen colors */
 .stamp-blue{color:#5090e8;}.stamp-orange{color:#d89040;}.stamp-purple{color:#b060e0;}.stamp-green{color:#40c878;}.stamp-red{color:#e83030;}
@@ -243,8 +243,12 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 #export-card{width:460px;background:#ddd0b4;padding:28px 20px 24px;box-sizing:border-box;font-family:var(--mono);flex-shrink:0;}
 #export-card .ec-divider{width:100%;height:1px;background:#b0a478;margin:14px 0;}
 #export-card .ec-label{font-size:8px;letter-spacing:4px;color:#8a7a5a;text-align:center;margin:10px 0 12px;}
-#export-card .ec-stamp-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:4px;}
-#export-card .ec-stamp-grid .stamp{transform:none!important;animation:none!important;opacity:1!important;}
+#export-card .ec-stamp-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:4px;}
+#export-card .ec-stamp-grid .stamp{transform:none!important;animation:none!important;opacity:1!important;width:124px;min-width:unset;min-height:unset;padding:14px 10px;box-sizing:border-box;}
+#export-card .ec-stamp-grid .stamp .stamp-main{font-size:8px;}
+#export-card .ec-stamp-grid .stamp .stamp-main-long{font-size:5.5px;letter-spacing:0px;}
+#export-card .ec-stamp-grid .stamp .stamp-cat{font-size:6px;}
+#export-card .ec-stamp-grid .stamp .stamp-sub{font-size:5px;}
 #export-card .ec-top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
 #export-card .ec-info{display:flex;flex-direction:column;gap:6px;flex:1;}
 #export-card .ec-info-row{display:flex;justify-content:space-between;font-size:9px;letter-spacing:2px;color:#4a3c20;}
@@ -1344,6 +1348,11 @@ function exportPassport(spreadId,isPhase2){
   ST.stamps.forEach(st=>{
     const el=mkStamp(st);
     el.style.cssText+='flex-shrink:0;transform:none!important;animation:none!important;';
+    // Add long class only for export card
+    if((st.main||'').length>12){
+      const m=el.querySelector('.stamp-main');
+      if(m)m.classList.add('stamp-main-long');
+    }
     grid1.appendChild(el);
   });
   card.appendChild(grid1);
